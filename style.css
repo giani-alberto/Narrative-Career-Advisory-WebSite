@@ -8,6 +8,9 @@
 body {
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* 2. Containerul principal al meniului */
@@ -18,6 +21,7 @@ body {
     align-items: center; 
     padding: 5px 5%;
     min-height: 80px; 
+    
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -30,14 +34,7 @@ body {
     object-fit: contain;
     border-radius: 5px; 
 }
-.nav-line {
-    display: inline-block;
-    width: 40px;
-    height: 1px; 
-    background-color: #2EC4B6; 
-    margin-right: 15px;
-    opacity: 0.8;
-}
+
 
 .nav-center-text {
     flex: 1; 
@@ -115,62 +112,7 @@ body {
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
 }
 
-/* 6. =========================================
-  ADAPTARE TELEFON
-   ========================================= */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column; 
-        padding: 20px;
-        gap: 20px; 
-        height: auto; 
-    }
 
-    .nav-links {
-        margin-left: 0; 
-        margin-right: 0;
-        flex-wrap: wrap; 
-        justify-content: center; 
-        gap: 15px; 
-    }
-
-    .btn-discutam {
-        width: 100%; 
-        text-align: center;
-    }
-
-
-    .hero-section {
-         flex-direction: column; 
-        padding: 60px 5%;
-    }
-
-    .hero-left {
-        margin-bottom: 60px;
-    }
-    
-    .hero-title {
-        font-size: 46px; 
-    }
-    
-    .hero-buttons {
-        flex-direction: column; 
-    }
-    
-    .btn-primary, .btn-secondary {
-        text-align: center;
-        width: 100%;
-    }
-    
-    .hero-right {
-        justify-content: center;
-    }
-
-    .hero-image {
-        max-width: 100%; /* Pe telefon, poza ocupă toată lățimea ecranului */
-        margin-top: 20px;
-    }
-}
 
 /* =========================================
    SECȚIUNEA HERO (ACASĂ)
@@ -223,19 +165,7 @@ body {
     height: 14px;
     background-color: #2EC4B6; 
     z-index: -1;
-}
-
-.hero-title em::after {
-    content: '';
-    position: absolute;
-    left: -2%;
-    bottom: 8px; 
-    width: 104%; 
-    height: 14px;
-    background-color: #2EC4B6; 
-    opacity: 0.3; 
-    z-index: -1; 
-    transform: rotate(-1deg); 
+    opacity: 0.3;
 }
 
 .hero-description {
@@ -249,17 +179,18 @@ body {
 /* Butoanele din Hero */
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
 .btn-primary {
     background-color: #121826; 
     color: #ffffff;
-    padding: 14px 32px;
+    padding: 14px 28px;
     border-radius: 40px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 16px;
     transition: all 0.3s ease;
 }
 .btn-primary:hover {
@@ -270,12 +201,12 @@ body {
 .btn-secondary {
     background-color: transparent;
     color: #121826;
-    padding: 14px 32px;
+    padding: 14px 28px;
     border-radius: 40px;
     text-decoration: none;
     font-weight: 600;
     font-size: 15px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #121826;
     transition: all 0.3s ease;
 }
 
@@ -329,10 +260,9 @@ body {
     100% { transform: translateY(0px); }
 }
 
-.solid-line
-{
-    border-top-color: #2EC4B6;
-    color:black;
+.solid-line {
+    border: none;
+    border-top: 1px solid black;
 }
 
 
@@ -422,8 +352,8 @@ body {
     left: -7px; /* Îl tragem spre marginea stângă */
     font-family: 'Playfair Display', serif; /* Folosim fontul cu serife pentru un aer editorial */
     font-size: 150px; /* Uriaș */
-    font-weight: 700px;
-    color: hsl(33, 24%, 44%, 25%); 
+    font-weight: 700;
+    color: hsla(33, 24%, 44%, 0.25); 
     line-height: 1;
     z-index: 0; /* Îl trimitem în spate */
     user-select: none; /* Împiedică utilizatorul să selecteze numărul cu mouse-ul */
@@ -479,32 +409,13 @@ body {
     border:none;
     margin: 0 auto;
 }
-/* --- Responsivitate (Telefoane) --- */
-@media (max-width: 768px) {
-    .problem-section {
-        padding: 60px 5%;
-    }
-    
-    .problem-container {
-        flex-direction: column; /* Pe telefon le punem una sub alta */
-        gap: 50px;
-    }
-    
-    .problem-title {
-        font-size: 36px;
-    }
-    
-    .problem-transition p {
-        font-size: 24px; /* Textul centrat mai mic pe mobil */
-    }
-}
 
 /* =========================================
    SECȚIUNEA ABORDAREA NARRATIVE
    ========================================= */
 
 .approach-section {
-   background-color: #fffaef; /* Revenim la crem-ul din Hero pentru a face un sandviș cromatic (Crem -> Alb -> Crem) */
+  background-color: #fffaef;  /* Revenim la crem-ul din Hero pentru a face un sandviș cromatic (Crem -> Alb -> Crem) */
     padding: 120px 5%;
     display: flex;
     justify-content: center;
@@ -590,18 +501,1784 @@ body {
     line-height: 1.6;
 }
 
-/* --- Responsivitate (Telefoane și Tablete) --- */
+/* =========================================
+   SECȚIUNEA BENEFICII (BENTO COMPACT)
+   ========================================= */
+
+.benefits-section {
+    background-color: #12263F;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(46, 196, 182, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(46, 196, 182, 0.06), transparent 45%);
+    padding: 65px 5%;
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.benefits-container {
+    width: 100%;
+    max-width: 1360px;
+}
+
+/* --- Antet compact pe orizontală --- */
+.benefits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 38px;
+}
+
+.benefits-subtitle {
+    color: #2EC4B6;
+    margin-bottom: 10px;
+}
+
+.benefits-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #ffffff;
+    line-height: 1.15;
+}
+
+.benefits-title em {
+    font-style: italic;
+    color: #2EC4B6;
+}
+
+.benefits-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    max-width: 480px;
+}
+
+/* --- Cele 2 panouri principale (Stânga / Dreapta) --- */
+.benefits-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.benefit-group {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.group-header {
+    margin-bottom: 20px;
+}
+
+.audience-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #2EC4B6;
+    background-color: rgba(46, 196, 182, 0.1);
+    border: 1px solid rgba(46, 196, 182, 0.25);
+    padding: 5px 12px;
+    border-radius: 30px;
+    margin-bottom: 10px;
+}
+
+.pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #2EC4B6;
+    box-shadow: 0 0 8px #2EC4B6;
+}
+
+.audience-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+/* --- Grila 2x2 de carduri compacte --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.bento-card {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 18px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.bento-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #2EC4B6, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(46, 196, 182, 0.45);
+}
+
+.bento-card:hover::before {
+    opacity: 1;
+}
+
+/* Iconiță + Titlu pe același rând */
+.bento-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.bento-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background-color: rgba(46, 196, 182, 0.12);
+    border: 1px solid rgba(46, 196, 182, 0.2);
+    color: #2EC4B6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bento-card:hover .bento-icon {
+    background-color: #2EC4B6;
+    color: #12263F;
+}
+
+.bento-card h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.bento-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SECȚIUNEA SOLUȚII (CANDIDAȚI / COMPANII)
+   ========================================= */
+
+.solutions-section {
+    background-color: #fffaef; 
+    padding: 110px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.solutions-container {
+    width: 100%;
+    max-width: 1300px;
+}
+
+/* --- Antet + Switcher --- */
+.solutions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 65px;
+}
+
+.solutions-header-text {
+    max-width: 650px;
+}
+
+.solutions-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 16px 0;
+}
+
+.solutions-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: 16.5px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* --- Switcher Pill (Pentru Candidați / Pentru Companii) --- */
+.solutions-switcher {
+    display: inline-flex;
+    background-color: #ffffff;
+    padding: 6px;
+    border-radius: 50px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    flex-shrink: 0;
+}
+
+.switch-btn {
+    border: none;
+    background: transparent;
+    padding: 13px 26px;
+    border-radius: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.switch-btn:hover {
+    color: #0f172a;
+}
+
+.switch-btn.active {
+    background-color: #12263F;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(18, 38, 63, 0.2);
+}
+
+/* --- Controlul Panourilor (Animație la schimbare) --- */
+.solutions-panel {
+    display: none;
+}
+
+.solutions-panel.active {
+    display: block;
+    animation: panelFadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes panelFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PANOU 1: GRILA CANDIDAȚI (3 CARDURI)
+   ========================================= */
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: stretch;
+}
+
+.solution-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    padding: 44px 36px;
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 48px rgba(18, 38, 63, 0.1);
+}
+
+.situation-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #8b7355;
+    margin-bottom: 22px;
+}
+
+.quote-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+.situation-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 30px;
+}
+
+.solution-line {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+.solution-footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.recomandat-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.solution-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Eticheta discretă pentru colaboratori (Andrei / Ina & Andrei) */
+.collab-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8b7355;
+    background-color: #fbfaf8;
+    border: 1px solid #e2e8f0;
+    padding: 4px 11px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.collab-dark {
+    color: #2EC4B6;
+    background-color: rgba(46, 196, 182, 0.12);
+    border-color: rgba(46, 196, 182, 0.25);
+}
+
+.solution-link-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+}
+
+.solution-link-text .arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.solution-card:hover .arrow {
+    transform: translateX(6px);
+}
+
+/* --- Varianta Card Alb --- */
+.light-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.light-card:hover {
+    border-color: #2EC4B6;
+}
+
+.light-card .quote-title,
+.light-card .solution-name,
+.light-card .solution-link-text {
+    color: #0f172a;
+}
+
+.light-card .situation-desc {
+    color: #475569;
+}
+
+.light-card .recomandat-badge {
+    color: #94a3b8;
+}
+
+.light-card:hover .solution-link-text {
+    color: #2EC4B6;
+}
+
+/* --- Varianta Card Central Întunecat --- */
+.dark-card {
+    background-color: #12263F;
+    border: 1px solid #12263F;
+    box-shadow: 0 18px 40px rgba(18, 38, 63, 0.16);
+    transform: scale(1.03);
+}
+
+.dark-card:hover {
+    transform: scale(1.03) translateY(-10px);
+}
+
+.dark-card .situation-badge {
+    color: #2EC4B6;
+}
+
+.dark-card .line-light {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dark-card .quote-title,
+.dark-card .solution-name,
+.dark-card .solution-link-text {
+    color: #ffffff;
+}
+
+.dark-card .situation-desc {
+    color: #cbd5e1;
+}
+
+.dark-card .recomandat-badge {
+    color: #94a3b8;
+}
+
+.dark-card:hover .solution-link-text {
+    color: #2EC4B6;
+}
+
+/* --- Bară Ședințe Suplimentare --- */
+.extra-sessions-bar {
+    margin-top: 42px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.extra-sessions-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.extra-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #2EC4B6;
+    flex-shrink: 0;
+}
+
+.extra-sessions-info p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.extra-sessions-info strong {
+    color: #0f172a;
+}
+
+.btn-extra {
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    background-color: #fbfaf8;
+    border: 1px solid #0f172a;
+    padding: 11px 22px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-extra:hover {
+    background-color: #12263F;
+    border-color: #12263F;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PANOU 2: COMPANII (PILONI + CTA EXECUTIV)
+   ========================================= */
+
+.company-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 32px;
+}
+
+.pillar-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 36px 32px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-6px);
+    border-color: #2EC4B6;
+    box-shadow: 0 18px 36px rgba(18, 38, 63, 0.06);
+}
+
+.pillar-num {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #8b7355;
+    margin-bottom: 16px;
+}
+
+.pillar-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #0f172a;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.pillar-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* --- Box-ul Executiv Bleumarin --- */
+.company-cta-box {
+    background-color: #12263F;
+    background-image: radial-gradient(circle at 90% 20%, rgba(46, 196, 182, 0.14), transparent 50%);
+    border-radius: 12px;
+    padding: 46px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 20px 45px rgba(18, 38, 63, 0.14);
+}
+
+.company-cta-content {
+    max-width: 640px;
+}
+
+.company-badge {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #2EC4B6;
+    margin-bottom: 14px;
+}
+
+.company-cta-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+.company-cta-content h3 em {
+    font-style: italic;
+    color: #2EC4B6;
+}
+
+.company-cta-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.company-cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.btn-teal {
+    background-color: #2EC4B6;
+    color: #0f172a;
+    padding: 15px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-teal:hover {
+    background-color: #3ad6c7;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(46, 196, 182, 0.25);
+}
+
+.btn-outline-light {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 14px 30px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    border-color: #2EC4B6;
+    color: #2EC4B6;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SECȚIUNEA DE CE CONTEAZĂ POZIȚIONAREA
+   ========================================= */
+
+.positioning-section {
+    background-color: #12263F;
+    background-image:
+        radial-gradient(circle at 12% 25%, rgba(46, 196, 182, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 80%, rgba(46, 196, 182, 0.06), transparent 45%);
+    padding: 120px 5%;
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.positioning-container {
+    width: 100%;
+    max-width: 1300px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 90px;
+    align-items: start;
+}
+
+/* --- Coloana Stângă (Sticky) --- */
+.positioning-left {
+    position:relative;
+    top: 130px;
+}
+
+.positioning-subtitle {
+    color: #2EC4B6;
+}
+
+.positioning-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.18;
+    margin-top: 18px;
+}
+
+.positioning-title em {
+    font-style: italic;
+    color: #2EC4B6;
+}
+
+.positioning-accent-line {
+    width: 70px;
+    height: 2px;
+    background: linear-gradient(90deg, #2EC4B6, transparent);
+    margin-top: 32px;
+}
+
+/* --- Coloana Dreaptă (Lista interactivă) --- */
+.positioning-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Efectul de focus: estompează discret cardurile nevizate la hover */
+.positioning-right:hover .positioning-card:not(:hover) {
+    opacity: 0.55;
+}
+
+.positioning-card {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-left: 3px solid rgba(46, 196, 182, 0.35);
+    border-radius: 10px;
+    padding: 34px 36px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.35s ease,
+                background-color 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.positioning-card:hover {
+    transform: translateX(8px);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(46, 196, 182, 0.35);
+    border-left-color: #2EC4B6;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+}
+
+.positioning-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.positioning-index {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #2EC4B6;
+    background-color: rgba(46, 196, 182, 0.12);
+    border: 1px solid rgba(46, 196, 182, 0.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.positioning-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+.positioning-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #cbd5e1;
+    line-height: 1.65;
+    padding-left: 52px; /* Aliniază textul sub titlu, nu sub badge-ul 01 */
+}
+
+/* =========================================
+   SECȚIUNEA FONDATOR
+   ========================================= */
+
+.founder-section {
+     background-color: #fffaef; 
+    padding: 120px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.founder-container {
+    width: 100%;
+    max-width: 1300px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 85px;
+    align-items: center;
+}
+
+/* --- Coloana Stângă: Cadru Foto Modern --- */
+.founder-media {
+    position: relative;
+}
+
+.founder-photo-wrapper {
+    position: relative;
+    border-radius: 14px;
+    z-index: 1;
+}
+
+/* Chenar decorativ decalat în spatele fotografiei */
+.founder-photo-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: -18px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(46, 196, 182, 0.45);
+    border-radius: 14px;
+    z-index: -1;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.founder-photo-wrapper:hover::before {
+    transform: translate(6px, -6px);
+}
+
+.founder-photo {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 14px;
+    display: block;
+    box-shadow: 0 24px 48px rgba(18, 38, 63, 0.14);
+}
+
+/* Insigna flotantă de la baza pozei */
+.founder-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: rgba(18, 38, 63, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #ffffff;
+}
+
+.founder-badge strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.founder-badge span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #2EC4B6;
+}
+
+/* --- Coloana Dreaptă: Text & Buton --- */
+.founder-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 18px 0 28px;
+}
+
+.founder-title em {
+    font-style: italic;
+    color: #334155;
+}
+
+.founder-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.founder-bio p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+/* Citat editorial cu bară laterală turcoaz */
+.founder-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #0f172a;
+    line-height: 1.5;
+    border-left: 3px solid #2EC4B6;
+    padding: 6px 0 6px 20px;
+    margin-bottom: 36px;
+}
+
+/* Butonul către Despre mine */
+.btn-founder {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #12263F;
+    color: #ffffff;
+    padding: 15px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(18, 38, 63, 0.15);
+    transition: all 0.3s ease;
+}
+
+.btn-founder .arrow {
+    color: #2EC4B6;
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.btn-founder:hover {
+    background-color: #1a3556;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(18, 38, 63, 0.22);
+}
+
+.btn-founder:hover .arrow {
+    transform: translateX(6px);
+}
+
+/* =========================================
+   SECȚIUNEA COMUNITĂȚI (EDITORIAL)
+   ========================================= */
+
+.communities-section {
+    background-color: #fbfaf8;
+    border-top: 1px solid #e2e8f0;
+    padding: 120px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.communities-container {
+    width: 100%;
+    max-width: 1300px;
+}
+
+/* --- Antet + Buton dreapta --- */
+.communities-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 75px;
+}
+
+.communities-header-left {
+    max-width: 660px;
+}
+
+.communities-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 18px 0 22px;
+}
+
+.communities-title em {
+    font-style: italic;
+    color: #334155;
+}
+
+.communities-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: 16.5px;
+    color: #475569;
+    line-height: 1.65;
+}
+
+/* Butonul către pagina Comunități */
+.btn-communities {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 14px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    transition: all 0.3s ease;
+}
+
+.btn-communities .arrow {
+    color: #2EC4B6;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.btn-communities:hover {
+    background-color: #12263F;
+    border-color: #12263F;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(18, 38, 63, 0.14);
+}
+
+.btn-communities:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* --- Grila pe 3 coloane editoriale --- */
+.communities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+}
+
+.community-item {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border-top: 2px solid #cbd5e1;
+    padding-top: 26px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.35s ease;
+}
+
+.community-item:hover {
+    transform: translateY(-6px);
+    border-top-color: #2EC4B6;
+}
+
+/* Rândul de sus: Categorie + Nr. 01/02/03 */
+.community-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.community-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #8b7355;
+}
+
+.community-nr {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+.community-item:hover .community-nr {
+    color: #2EC4B6;
+}
+
+/* Titlul și descrierea comunității */
+.community-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    transition: color 0.3s ease;
+}
+
+.community-item:hover .community-name {
+    color: #12263F;
+}
+
+.community-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 28px;
+}
+
+/* Rândul de jos (metadata + pill) */
+.community-meta-bottom {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+.meta-dot {
+    color: #cbd5e1;
+}
+
+.community-pill {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #475569;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 3px 10px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.community-item:hover .community-pill {
+    background-color: #2EC4B6;
+    border-color: #2EC4B6;
+    color: #0f172a;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    background-color: #12263F;
+    background-image: radial-gradient(circle at 50% 0%, rgba(46, 196, 182, 0.08), transparent 55%);
+    color: #ffffff;
+    padding: 110px 5% 40px;
+}
+
+/* Filigranul discret din dreapta */
+.footer-watermark {
+    position: absolute;
+    right: 6%;
+    top: 240px;
+    font-family: 'Playfair Display', serif;
+    font-size: 340px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+    user-select: none;
+}
+
+.footer-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- Zona 1: Pre-Footer CTA --- */
+.footer-cta {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.footer-cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+.footer-cta-title em {
+    font-style: italic;
+    color: #dfcbb0; /* Nuanță caldă tip șampanie, inspirată din model */
+}
+
+.footer-cta-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 15.5px;
+    color: #cbd5e1;
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 36px;
+}
+
+.btn-footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fffaef;
+    color: #0f172a;
+    padding: 15px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    transition: all 0.3s ease;
+}
+
+.btn-footer-cta .arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.btn-footer-cta:hover {
+    background-color: #2EC4B6;
+    color: #0f172a;
+    transform: translateY(-2px);
+}
+
+.btn-footer-cta:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* --- Zona 2: Coloanele Principale --- */
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 50px;
+    padding-bottom: 70px;
+}
+
+.footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.footer-logo {
+    height: 46px;
+    width: auto;
+    border-radius: 6px;
+}
+
+.footer-brand-name {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-brand-name strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.footer-brand-name span {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+.footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    max-width: 290px;
+}
+
+.footer-col h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-col a {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+.footer-col a:hover {
+    color: #2EC4B6;
+    transform: translateX(3px);
+}
+
+/* --- Zona 3: Bara de jos (Copyright & Legal) --- */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: #94a3b8;
+}
+
+.footer-copyright {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.footer-sep {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.dev-credit {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(46, 196, 182, 0.4);
+    padding-bottom: 1px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.dev-credit:hover {
+    color: #2EC4B6;
+    border-bottom-color: #2EC4B6;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-legal a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-legal a:hover {
+    color: #ffffff;
+}
+
+.site-footer {
+    margin-top: auto;
+}
+
+/* Varianta compactă pentru paginile secundare */
+.site-footer.footer-compact {
+    padding-top: 75px;
+}
+
+.site-footer.footer-compact .footer-watermark {
+    top: 30px;
+    font-size: 260px;
+}
+
+/* =========================================
+   RESPONSIVITATE (TABLETĂ & TELEFON)
+   ========================================= */
+
+/* --- Tablete și laptopuri mici (sub 992px) --- */
 @media (max-width: 992px) {
     .approach-grid {
-        grid-template-columns: 1fr; /* Se pun una sub alta pe ecrane mai mici */
+        grid-template-columns: 1fr;
         gap: 20px;
     }
-    
+
     .approach-title {
         font-size: 38px;
     }
-    
+
     .approach-card {
         padding: 40px 30px;
+    }
+
+    /* Secțiunea Beneficii */
+    .benefits-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .benefits-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* Secțiunea Soluții */
+    .solutions-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .solutions-grid,
+    .company-pillars {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .dark-card {
+        transform: scale(1);
+    }
+
+    .dark-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .company-cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 36px 28px;
+    }
+
+    .company-cta-actions {
+        width: 100%;
+    }
+
+    /* Secțiunea Poziționare */
+    .positioning-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .positioning-left {
+        position: static;
+    }
+
+    .positioning-title {
+        font-size: 38px;
+    }
+
+    /* Secțiunea Fondator */
+    .founder-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .founder-photo-wrapper {
+        max-width: 480px;
+    }
+
+    .founder-title {
+        font-size: 38px;
+    }
+
+    /* Secțiunea Comunități */
+    .communities-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .communities-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .communities-title {
+        font-size: 38px;
+    }
+
+    /* Footer */
+    .footer-cta-title {
+        font-size: 44px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+
+/* --- Telefoane (sub 768px) --- */
+@media (max-width: 768px) {
+    /* Navbar */
+    .navbar {
+        position: relative; /* Nu mai blochează jumătate de ecran pe mobil la scroll */
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        height: auto;
+    }
+
+    .nav-center-text {
+        margin-left: 0;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        margin-left: 0;
+        margin-right: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .btn-discutam {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Hero */
+    .hero-section {
+        flex-direction: column;
+        padding: 60px 5%;
+    }
+
+    .hero-left {
+        margin-bottom: 60px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero-right {
+        justify-content: center;
+    }
+
+    .hero-image {
+        max-width: 100%;
+        margin-top: 20px;
+    }
+
+    /* Secțiunea Problema */
+    .problem-section {
+        padding: 60px 5%;
+    }
+
+    .problem-container {
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .problem-left {
+        width: 100%;
+    }
+
+    .problem-title {
+        font-size: 36px;
+    }
+
+    .problem-transition p {
+        font-size: 24px;
+    }
+
+    /* Secțiunea Beneficii */
+    .benefits-section {
+        padding: 55px 5%;
+    }
+
+    .benefits-title {
+        font-size: 32px;
+    }
+
+    .benefit-group {
+        padding: 20px;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Secțiunea Soluții */
+    .solutions-section {
+        padding: 70px 5%;
+    }
+
+    .solutions-title {
+        font-size: 36px;
+    }
+
+    .solutions-switcher {
+        width: 100%;
+    }
+
+    .switch-btn {
+        flex: 1;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .solution-card {
+        padding: 34px 24px;
+    }
+
+    .extra-sessions-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .btn-extra {
+        width: 100%;
+        text-align: center;
+    }
+
+    .company-cta-content h3 {
+        font-size: 24px;
+    }
+
+    /* Secțiunea Poziționare */
+    .positioning-section {
+        padding: 70px 5%;
+    }
+
+    .positioning-title {
+        font-size: 32px;
+    }
+
+    .positioning-card {
+        padding: 26px 22px;
+    }
+
+    .positioning-card:hover {
+        transform: none;
+    }
+
+    .positioning-card p {
+        padding-left: 0;
+    }
+
+    /* Secțiunea Fondator */
+    .founder-section {
+        padding: 70px 5%;
+    }
+
+    .founder-photo-wrapper::before {
+        display: none; /* Evită depășirea marginii ecranului pe telefoane înguste */
+    }
+
+    .founder-photo {
+        height: 400px;
+    }
+
+    .founder-title {
+        font-size: 34px;
+    }
+
+    .btn-founder {
+        width: 100%;
+        justify-content: center;
+    }
+    /* Secțiunea Comunități */
+    .communities-section {
+        padding: 70px 5%;
+    }
+
+    .communities-header {
+        margin-bottom: 45px;
+    }
+
+    .communities-title {
+        font-size: 34px;
+    }
+
+    .btn-communities {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Footer */
+    .site-footer {
+        padding: 75px 5% 35px;
+    }
+
+    .footer-cta {
+        margin-bottom: 70px;
+    }
+
+    .footer-cta-title {
+        font-size: 36px;
+    }
+
+    .footer-watermark {
+        font-size: 220px;
+        top: 180px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 45px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-legal {
+        gap: 14px 20px;
     }
 }
