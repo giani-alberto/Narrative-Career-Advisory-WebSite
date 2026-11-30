@@ -2000,6 +2000,7 @@ body {
 
     .positioning-left {
         position: static;
+        top:auto;
     }
 
     .positioning-title {
@@ -2082,6 +2083,10 @@ body {
     .hero-section {
         flex-direction: column;
         padding: 60px 5%;
+    }
+    .hero-description 
+    { 
+        max-width: 100%; 
     }
 
     .hero-left {
